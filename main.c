@@ -29,7 +29,7 @@ int main(void) {
     printf("============================================\n");
     printf("MONITORING SENSOR ARUS LISTRIK INDUSTRI\n");
     printf("============================================\n");
-
+ printf("hello wordl");
 	printf("\nJENIS SENSOR\n");
     printf("1. Current Transformer (CT)\n");
     printf("2. Hall Effect Sensor\n");
