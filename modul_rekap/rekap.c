@@ -2,18 +2,8 @@
 #include <string.h>
 #include "rekap.h"
 
-/*
- * MODUL REKAPITULASI
- * Kontributor: [Nama lengkap Ojan]
- *
- * Tugas:
- * 1. Menghitung rata-rata arus.
- * 2. Menghitung total kelebihan arus.
- * 3. Menghitung jumlah NORMAL, WARNING, OVERLOAD.
- * 4. Menentukan sensor dengan arus terbesar.
- *
- * Implementasi dikerjakan oleh kontributor.
- */
+/* MODUL REKAPITULASI
+   Kontributor: Muhammad Fauzan Budiman*/
 
 // Menghitung rata-rata arus aktual seluruh sensor
 // Rata-rata = total arus aktual / jumlah sensor
