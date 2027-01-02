@@ -1,24 +1,38 @@
-
-
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 #include "input.h"
 
 /* Nama Modul : Input Data Sensor
-   Kontributor: Aisyah Ayu Nur Atiffah 
-   Deskripsi  : Membaca, memvalidasi, dan menyimpan data sensor.*/
+   Kontributor: Aisyah Ayu Nur Atiffah*/
 
 //Fungsi baca teks
 void bacaTeks(char teks[], int ukuran) {
-    if (fgets(teks, ukuran, stdin) != NULL) {
-        int panjang = strlen(teks);
+    int karakter;
+    size_t panjang;
 
-        if (panjang > 0 && teks[panjang - 1] == '\n') {
-            teks[panjang - 1] = '\0';
-        }
-    } else {
+    // Memeriksa parameter
+    if (teks == NULL || ukuran <= 0) {
+        return;
+    }
+
+    // Membaca teks dari keyboard
+    if (fgets(teks, ukuran, stdin) == NULL) {
         teks[0] = '\0';
+        return;
+    }
+
+    panjang = strlen(teks);
+
+    // Menghapus karakter newline
+    if (panjang > 0 && teks[panjang - 1] == '\n') {
+        teks[panjang - 1] = '\0';
+    } else {
+        // Membersihkan sisa input jika terlalu panjang
+        while ((karakter = getchar()) != '\n' &&
+               karakter != EOF) {
+        }
     }
 }
 
@@ -60,14 +74,32 @@ int dataValid(
     float faktor,
     float batas
 ) {
-    if (nama == NULL || nama[0] == '\0') {
+    int i;
+    int hanyaSpasi = 1;
+
+    // Memeriksa nama jalur
+    if (nama == NULL) {
         return 0;
     }
 
+    // Memeriksa apakah nama hanya berisi spasi
+    for (i = 0; nama[i] != '\0'; i++) {
+        if (!isspace((unsigned char)nama[i])) {
+            hanyaSpasi = 0;
+            break;
+        }
+    }
+
+    if (hanyaSpasi) {
+        return 0;
+    }
+
+    // Memeriksa jenis sensor
     if (jenis < 1 || jenis > 3) {
         return 0;
     }
 
+    // Memeriksa nilai sensor, kalibrasi, dan batas arus
     if (nilai <= 0 || faktor <= 0 || batas <= 0) {
         return 0;
     }
@@ -103,12 +135,18 @@ int inputData(
     }
 
     // Membuat kode sensor otomatis
-    snprintf(
-        kode,
-        sizeof(kode),
-        "C%02d",
-        *jumlahTersimpan + 1
-    );
+int nomorSensor = *jumlahTersimpan + 1;
+
+// Memastikan nomor sensor berada dalam rentang
+if (nomorSensor < 1 || nomorSensor > MAX_SENSOR) {
+    return 0;
+}
+
+// Membentuk kode C01 sampai C20
+kode[0] = 'C';
+kode[1] = '0' + (nomorSensor / 10);
+kode[2] = '0' + (nomorSensor % 10);
+kode[3] = '\0';
 
     printf("\nMasukkan data sensor:\n");
 

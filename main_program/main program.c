@@ -9,9 +9,7 @@
 #include "laporan.h"
 
 /* Nama Modul : Program Utama
-   Kontributor: Aisyah Ayu Nur Atiffah
-   Deskripsi  : Mengatur alur program dan menghubungkan
-                seluruh modul monitoring sensor arus.*/
+   Kontributor: Aisyah Ayu Nur Atiffah*/
 
 int main(void) {
 
@@ -30,8 +28,7 @@ int main(void) {
         bacaInteger(&targetN);
 
         if (targetN < 1 || targetN > MAX_SENSOR) {
-            printf("Jumlah sensor tidak valid!\n");
-            printf("Masukkan jumlah sensor antara 1 sampai 20.\n");
+            printf("Jumlah sensor tidak valid! Masukkan jumlah sensor antara 1 sampai 20\n");
         }
 
     } while (targetN < 1 || targetN > MAX_SENSOR);
@@ -92,8 +89,7 @@ int main(void) {
                 break;
 
             default:
-                printf("\nNilai opsi menu tidak valid!\n");
-                printf("Masukkan nilai 1, 2 atau 3.\n");
+                printf("nilai opsi menu tidak valid, masukkan nilai 1, 2 atau 3.\n");
                 break;
         }
 

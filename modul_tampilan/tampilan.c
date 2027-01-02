@@ -4,8 +4,7 @@
 #include "tampilan.h"
 
 /* Nama Modul : Modul Tampilan
-   Kontributor: Aisyah Ayu Nur Atiffah
-   Deskripsi  : Menampilkan informasi jenis sensor dan menu utama.*/
+   Kontributor: Aisyah Ayu Nur Atiffah*/
 
 // FUNGSI TAMPILAN JENIS SENSOR
 void tampilJenisSensor(void) {
@@ -23,7 +22,11 @@ void tampilJenisSensor(void) {
 
 // FUNGSI TAMPILAN MENU
 void tampilMenu(void) {
+    printf("\n============================================\n");
+    printf("                 MENU UTAMA\n");
+    printf("============================================\n");
     printf("1. Input Data\n");
     printf("2. Cetak Data\n");
     printf("3. Keluar Program\n");
+    printf("--------------------------------------------\n");
 }

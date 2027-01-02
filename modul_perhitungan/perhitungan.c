@@ -5,9 +5,7 @@
 #include "perhitungan.h"
 
 /* Nama Modul : Perhitungan Sensor
-   Kontributor: [Nama anggota]
-   Deskripsi  : Menghitung arus aktual, persentase beban,
-              status operasi, dan kelebihan arus.*/
+   Kontributor: Aisyah Ayu Nur Atiffah*/
 
 //Fungsi hitung data
 void hitungDataSensor(Sensor *sensor) {
